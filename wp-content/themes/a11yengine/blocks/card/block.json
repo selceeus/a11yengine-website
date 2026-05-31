@@ -1,8 +1,8 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "a11yengine/example-card",
-  "title": "Example Card",
+  "name": "a11yengine/card",
+  "title": "Card",
   "category": "a11yengine",
   "icon": "index-card",
   "description": "A simple static card block.",

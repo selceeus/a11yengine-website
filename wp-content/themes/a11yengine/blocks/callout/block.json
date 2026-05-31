@@ -1,8 +1,8 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "a11yengine/example-callout",
-  "title": "Example Callout",
+  "name": "a11yengine/callout",
+  "title": "Callout",
   "category": "a11yengine",
   "icon": "megaphone",
   "description": "An accessible callout block rendered server-side.",
