@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "a11yengine/example-callout",
+  "title": "Example Callout",
+  "category": "a11yengine",
+  "icon": "megaphone",
+  "description": "An accessible callout block rendered server-side.",
+  "keywords": ["callout", "alert", "notice", "a11y"],
+  "supports": {
+    "html": false
+  },
+  "attributes": {
+    "message": {
+      "type": "string",
+      "default": "This is an accessible callout."
+    },
+    "type": {
+      "type": "string",
+      "default": "info"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

@@ -6,6 +6,7 @@
 
 @source '../../vendor/tailpress/framework/**/*.php';
 @source '../../vendor/tailpress/framework/**/**/*.php';
+@source '../../blocks/**/*.{js,jsx}';
 
 @utility container {
     margin-inline: auto;

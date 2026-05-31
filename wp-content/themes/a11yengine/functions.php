@@ -37,3 +37,5 @@ function tailpress(): TailPress\Framework\Theme
 tailpress();
 
 TailPress\Assets\ScriptModules::register();
+TailPress\Blocks\BlockRegistry::registerCategory();
+TailPress\Blocks\BlockRegistry::register();
