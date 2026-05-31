@@ -35,3 +35,5 @@ function tailpress(): TailPress\Framework\Theme
 }
 
 tailpress();
+
+TailPress\Assets\ScriptModules::register();
