@@ -39,3 +39,5 @@ tailpress();
 TailPress\Assets\ScriptModules::register();
 TailPress\Blocks\BlockRegistry::registerCategory();
 TailPress\Blocks\BlockRegistry::register();
+TailPress\Login\LoginPage::register();
+TailPress\Media\SvgSupport::register();

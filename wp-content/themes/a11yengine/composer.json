@@ -18,7 +18,8 @@
     "require": {
         "php": ">=8.0.2",
         "tailpress/framework": "^5.0.3",
-        "automattic/jetpack-autoloader": "^2.10"
+        "automattic/jetpack-autoloader": "^2.10",
+        "enshrined/svg-sanitize": "^0.22.0"
     },
     "require-dev": {
         "tailpress/cli": "^5.0"
