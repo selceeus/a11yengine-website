@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "a11yengine/header",
+  "title": "Header",
+  "category": "a11yengine",
+  "icon": "menu",
+  "description": "Standalone site header block with logo and CTA button.",
+  "keywords": ["header", "logo", "navigation", "a11y"],
+  "supports": {
+    "html": false
+  },
+  "attributes": {
+    "logoId": { "type": "integer", "default": 0 },
+    "logoUrl": { "type": "string", "default": "" },
+    "logoAlt": { "type": "string", "default": "" },
+    "buttonText": { "type": "string", "default": "Get Started" },
+    "buttonUrl": { "type": "string", "default": "" },
+    "linkTarget": { "type": "string", "default": "_self" }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
