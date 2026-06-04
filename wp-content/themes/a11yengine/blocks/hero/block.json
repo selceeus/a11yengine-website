@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "a11yengine/hero",
+  "title": "Hero",
+  "category": "a11yengine",
+  "icon": "cover-image",
+  "description": "Full-width hero block with background image, foreground image, and CTA.",
+  "keywords": ["hero", "banner", "landing", "a11y"],
+  "supports": {
+    "html": false
+  },
+  "attributes": {
+    "label": { "type": "string", "default": "New Feature" },
+    "headline": { "type": "string", "default": "Your Headline Here" },
+    "body": { "type": "string", "default": "Supporting text goes here." },
+    "buttonText": { "type": "string", "default": "Get Started" },
+    "buttonUrl": { "type": "string", "default": "" },
+    "linkTarget": { "type": "string", "default": "_self" },
+    "imageId": { "type": "integer", "default": 0 },
+    "imageUrl": { "type": "string", "default": "" },
+    "imageAlt": { "type": "string", "default": "" },
+    "bgImageId": { "type": "integer", "default": 0 },
+    "bgImageUrl": { "type": "string", "default": "" },
+    "gravityFormId": { "type": "integer", "default": 0 }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
