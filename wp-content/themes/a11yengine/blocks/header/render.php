@@ -25,7 +25,7 @@ if ('modal' === $link_target) {
 <style>dialog#<?php echo esc_attr($modal_id); ?>::backdrop{background:rgba(24,24,27,.6)}</style>
 <?php endif; ?>
 
-<header <?php echo get_block_wrapper_attributes(['class' => 'flex items-center justify-between px-6 py-4 bg-white border-b border-zinc-200']); ?>>
+<section id="header" <?php echo get_block_wrapper_attributes(['class' => 'flex items-center justify-between px-6 py-4 bg-white border-b border-zinc-200']); ?>>
 
     <?php if ($logo_id > 0) : ?>
         <?php echo wp_get_attachment_image($logo_id, 'medium', false, [
@@ -62,7 +62,7 @@ if ('modal' === $link_target) {
         <?php endif; ?>
     <?php endif; ?>
 
-</header>
+</section>
 
 <?php if ('modal' === $link_target && $button_url) : ?>
 <dialog

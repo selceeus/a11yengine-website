@@ -59,10 +59,9 @@ class LoginPage
             ? '<p class="branding-tagline">' . esc_html($tagline) . '</p>'
             : '';
 
-        $panel = '<div class="login-branding-panel" aria-hidden="true">'
-            . $logo
+        $panel = '<div class="login-branding-panel" aria-hidden="true" style="background-color: #f9fafb;">'
             . '<div class="branding-accent"></div>'
-            . $taglineHtml
+            . $logo
             . '</div>';
 
         return $panel . $message;

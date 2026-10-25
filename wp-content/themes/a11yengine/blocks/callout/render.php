@@ -28,6 +28,6 @@ $classes = isset($type_classes[$type]) ? $type_classes[$type] : $type_classes['i
 $role    = isset($role_map[$type]) ? $role_map[$type] : 'note';
 ?>
 
-<div <?php echo get_block_wrapper_attributes(['class' => "p-4 rounded-lg border-l-4 {$classes}"]); ?> role="<?php echo esc_attr($role); ?>">
+<div id="callout" <?php echo get_block_wrapper_attributes(['class' => "p-4 rounded-lg border-l-4 {$classes}"]); ?> role="<?php echo esc_attr($role); ?>">
     <p class="text-sm font-medium"><?php echo esc_html($message); ?></p>
 </div>

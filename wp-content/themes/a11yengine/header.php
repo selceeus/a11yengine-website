@@ -20,7 +20,7 @@
 <div id="page" class="min-h-screen flex flex-col">
     <?php do_action('tailpress_header'); ?>
 
-    <header class="container mx-auto py-6">
+    <header class="container mx-auto py-6 w-full">
         <div class="md:flex md:justify-between md:items-center">
             <div class="flex justify-between items-center">
                 <div>

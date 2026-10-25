@@ -37,7 +37,7 @@ if ('modal' === $link_target) {
 <style>dialog#<?php echo esc_attr($modal_id); ?>::backdrop{background:rgba(24,24,27,.6)}</style>
 <?php endif; ?>
 
-<section <?php echo get_block_wrapper_attributes(['class' => 'relative overflow-hidden bg-zinc-100 min-h-[480px] flex items-center']); ?>>
+<section id="hero" <?php echo get_block_wrapper_attributes(['class' => 'relative overflow-hidden bg-zinc-100 min-h-[480px] flex items-center']); ?>>
 
     <?php if ($has_bg) : ?>
         <div

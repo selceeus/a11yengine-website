@@ -9,7 +9,7 @@ export default function Edit({ attributes, setAttributes }) {
     const [isEditing, setIsEditing] = useState(true);
 
     return (
-        <div {...useBlockProps({ className: 'p-6 rounded-xl bg-white shadow-md border border-zinc-200 not-prose' })}>
+        <div id="card" {...useBlockProps({ className: 'p-6 rounded-xl bg-white shadow-md border border-zinc-200 not-prose' })}>
             <EditPreviewToolbar isEditing={isEditing} onToggle={() => setIsEditing(!isEditing)} />
             {isEditing ? (
                 <>
