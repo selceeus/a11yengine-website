@@ -20,7 +20,7 @@
 <div id="page" class="min-h-screen flex flex-col">
     <?php do_action('tailpress_header'); ?>
 
-    <header class="container mx-auto py-6 w-full">
+    <!--<header class="container mx-auto py-6 w-full">
         <div class="md:flex md:justify-between md:items-center">
             <div class="flex justify-between items-center">
                 <div>
@@ -71,11 +71,11 @@
                 <div class="inline-block mt-4 md:mt-0"><?php get_search_form(); ?></div>
             </div>
         </div>
-    </header>
+    </header>-->
 
     <div id="content" class="site-content grow">
         <?php if (is_front_page()): ?>
-            <section class="container mx-auto py-12">
+            <section class="container mx-auto">
             
             </section>
         <?php endif; ?>
