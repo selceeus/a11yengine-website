@@ -8,8 +8,10 @@ export default defineConfig(({ command }) => {
         base: isBuild ? '/wp-content/themes/a11yengine/dist/' : '/',
         server: {
             port: 3000,
+            // TailPress only looks for the dev server on :3000, so fail instead of switching ports.
+            strictPort: true,
             cors: true,
-            origin: 'a11yengine-website.local',
+            origin: 'http://localhost:3000',
         },
         build: {
             manifest: true,
@@ -25,6 +27,14 @@ export default defineConfig(({ command }) => {
         },
         plugins: [
             tailwindcss(),
+            {
+                name: 'php-full-reload',
+                handleHotUpdate({ file, server }) {
+                    if (file.endsWith('.php')) {
+                        server.ws.send({ type: 'full-reload' });
+                    }
+                },
+            },
         ],
     }
 });

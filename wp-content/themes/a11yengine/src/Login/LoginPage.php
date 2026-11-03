@@ -14,6 +14,21 @@ class LoginPage
 
     public static function enqueueStyles(): void
     {
+        $vite = new \TailPress\Framework\Assets\ViteCompiler();
+
+        if ($vite->isDevServerRunning()) {
+            wp_enqueue_script('vite-client', $vite->serverUrl . '/@vite/client', [], null, false);
+            wp_enqueue_style('a11yengine-login', $vite->serverUrl . '/resources/css/login.css', [], null);
+
+            add_filter('script_loader_tag', function (string $tag, string $handle): string {
+                return $handle === 'vite-client'
+                    ? str_replace('<script ', '<script type="module" ', $tag)
+                    : $tag;
+            }, 10, 2);
+
+            return;
+        }
+
         $manifestPath = get_theme_file_path('dist/.vite/manifest.json');
 
         if (! file_exists($manifestPath)) {

@@ -1,25 +1,26 @@
 {
   "name": "a11yengine",
   "version": "0.1.0",
-  "description": "Boilerplate WordPress theme with Tailwind CSS.",
+  "description": "Marketing website for a11yengine",
   "author": "Matt Andrews",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tailpress/tailpress"
+    "url": "https://github.com/selceeus/a11yengine-website"
   },
-  "theme_uri": "https://github.com/tailpress/tailpress",
-  "author_uri": "https://tailpress.io",
+  "theme_uri": "https://github.com/selceeus/a11yengine-website",
+  "author_uri": "https://geta11yengine.com",
   "text_domain": "a11yengine",
   "license": "MIT",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "concurrently -k -n vite,blocks -c cyan,magenta \"vite\" \"npm:blocks:dev\"",
+    "build": "vite build && npm run blocks:build",
     "blocks:dev": "wp-scripts start --webpack-src-dir=blocks --output-path=dist/blocks",
     "blocks:build": "wp-scripts build --webpack-src-dir=blocks --output-path=dist/blocks"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
     "@wordpress/scripts": "^32.3.0",
+    "concurrently": "^10.0.6",
     "tailwindcss": "^4.0.0",
     "vite": "^6.3.2"
   },
