@@ -30,15 +30,3 @@
     border-color: var(--color-zinc-200, currentColor);
   }
 }
-
-/* Typography */
-
-h1 {
-  --size-min: 1rem;
-  --size-max: 4rem;
-  --fluid: progress(100vw, 320px, 960px);
-  
-  font-size: calc(
-    var(--size-min) + var(--fluid) * (var(--size-max) - var(--size-min))
-  );
-}
