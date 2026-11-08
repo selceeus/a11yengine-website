@@ -4,8 +4,11 @@ All notable changes to TailPress will be documented in this file.
 
 ## Unreleased
 
+- Preserve compiled WordPress blocks when building Vite assets independently so block rendering and editor registration remain available.
 - Bundle Inter variable fonts for the site, editor, and login page, with normal and italic weights from 100 to 900.
 - Fix the accessibility introduction's text grid with balanced desktop columns, full-width mobile stacking, and consistent editor preview styling.
+- Give front-end beta sections viewport-height spacing and gentle scroll snapping, preserving longer content and disabling snapping for reduced motion.
+- Keep the beta features heading sticky beside scrolling cards on wider front-end layouts, releasing it at the end of the feature list.
 
 ## 5.0.0
 

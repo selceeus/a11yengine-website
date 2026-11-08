@@ -16,6 +16,8 @@ export default defineConfig(({ command }) => {
         build: {
             manifest: true,
             outDir: 'dist',
+            // WordPress block builds share dist; Vite must not delete their assets.
+            emptyOutDir: false,
             rollupOptions: {
                 input: [
                     'resources/js/app.js',

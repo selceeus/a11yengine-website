@@ -40,6 +40,76 @@
   margin-inline: calc(50% - 50vw);
 }
 
+@media screen {
+  html:has(body:not(.wp-admin) .entry-content > :is(
+    .a11y-beta-hero,
+    .a11y-beta-intro,
+    .a11y-beta-features,
+    .a11y-beta-services,
+    .a11y-beta-process,
+    .a11y-beta-signup
+  )) {
+    --a11y-beta-scroll-offset: 0px;
+    scroll-padding-top: var(--a11y-beta-scroll-offset);
+  }
+
+  body:not(.wp-admin) .entry-content > :is(
+    .a11y-beta-hero,
+    .a11y-beta-intro,
+    .a11y-beta-features,
+    .a11y-beta-services,
+    .a11y-beta-process,
+    .a11y-beta-signup
+  ) {
+    display: grid;
+    align-content: center;
+    min-height: calc(100vh - var(--a11y-beta-scroll-offset, 0px));
+    min-height: calc(100dvh - var(--a11y-beta-scroll-offset, 0px));
+    scroll-snap-align: start;
+  }
+
+  body:not(.wp-admin) .entry-content > :is(
+    .a11y-beta-hero,
+    .a11y-beta-features,
+    .a11y-beta-services,
+    .a11y-beta-process,
+    .a11y-beta-signup
+  ) > :is(
+    .a11y-beta-hero__inner,
+    .a11y-beta-features__layout,
+    .a11y-beta-services__inner,
+    .a11y-beta-process__inner,
+    .a11y-beta-signup__inner
+  ) {
+    width: 100%;
+  }
+}
+
+@media screen and (min-width: 601px) {
+  html:has(body.admin-bar:not(.wp-admin)) {
+    --a11y-beta-scroll-offset: var(--wp-admin--admin-bar--height, 32px);
+  }
+}
+
+@media screen and (min-width: 601px) and (max-width: 782px) {
+  html:has(body.admin-bar:not(.wp-admin)) {
+    --a11y-beta-scroll-offset: var(--wp-admin--admin-bar--height, 46px);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:has(body:not(.wp-admin) .entry-content > :is(
+    .a11y-beta-hero,
+    .a11y-beta-intro,
+    .a11y-beta-features,
+    .a11y-beta-services,
+    .a11y-beta-process,
+    .a11y-beta-signup
+  )) {
+    scroll-snap-type: y proximity;
+  }
+}
+
 .a11y-beta-accent {
   position: relative;
 }
@@ -230,6 +300,13 @@
   margin-inline: auto;
 }
 
+@media screen and (min-width: 681px) {
+  body:not(.wp-admin) .entry-content > .a11y-beta-features .a11y-beta-features__intro {
+    position: sticky;
+    top: calc(var(--a11y-beta-scroll-offset, 0px) + 48px);
+  }
+}
+
 .a11y-beta-features__intro p {
   margin: 12px 0 0;
   font-size: 1.125rem;
@@ -287,7 +364,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 32px;
+  gap: 48px;
   max-width: 1280px;
   margin-inline: auto;
 }
@@ -370,7 +447,7 @@
   align-items: center;
   gap: 24px;
   margin: 0;
-  padding: 0;
+  padding-bottom: 1.5rem;
 }
 
 .a11y-beta-process__number {
