@@ -4,6 +4,8 @@ All notable changes to TailPress will be documented in this file.
 
 ## Unreleased
 
+- Add 3rem of space above the landing-page header, accounting for it in hero sizing and the opening scroll snap.
+- Share the opening viewport between the header and beta hero, adapting to header size and keeping both visible when snapping back to the start.
 - Preserve compiled WordPress blocks when building Vite assets independently so block rendering and editor registration remain available.
 - Bundle Inter variable fonts for the site, editor, and login page, with normal and italic weights from 100 to 900.
 - Fix the accessibility introduction's text grid with balanced desktop columns, full-width mobile stacking, and consistent editor preview styling.
