@@ -23,7 +23,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	return (
 		<div
-			{ ...useBlockProps( { className: 'alignfull a11y-beta-editor' } ) }
+			{ ...useBlockProps( { className: 'a11y-beta-editor' } ) }
 		>
 			<EditPreviewToolbar
 				isEditing={ isEditing }

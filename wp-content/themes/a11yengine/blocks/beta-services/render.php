@@ -11,7 +11,7 @@ $benefits = isset($attributes['benefits']) && is_array($attributes['benefits']) 
 $button_text = isset($attributes['buttonText']) ? $attributes['buttonText'] : '';
 $button_url = isset($attributes['buttonUrl']) ? $attributes['buttonUrl'] : '';
 ?>
-<section <?php echo get_block_wrapper_attributes(['class' => 'alignfull a11y-beta-services a11y-beta-accent']); ?>>
+<section <?php echo get_block_wrapper_attributes(['class' => 'a11y-beta-services a11y-beta-accent']); ?>>
     <div class="a11y-beta-services__inner">
         <header class="a11y-beta-services__heading">
             <?php if ($headline) : ?>

@@ -9,7 +9,7 @@ $headline = isset($attributes['headline']) ? $attributes['headline'] : '';
 $description = isset($attributes['description']) ? $attributes['description'] : '';
 $gravity_form_id = isset($attributes['gravityFormId']) ? (int) $attributes['gravityFormId'] : 0;
 ?>
-<section id="secure-your-spot" <?php echo get_block_wrapper_attributes(['class' => 'alignfull a11y-beta-signup a11y-beta-accent']); ?>>
+<section id="secure-your-spot" <?php echo get_block_wrapper_attributes(['class' => 'a11y-beta-signup a11y-beta-accent']); ?>>
     <div class="a11y-beta-signup__inner">
         <div class="a11y-beta-signup__copy">
             <?php if ($headline) : ?>

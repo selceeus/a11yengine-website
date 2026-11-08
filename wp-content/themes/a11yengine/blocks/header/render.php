@@ -14,7 +14,7 @@ $button_text = isset($attributes['buttonText']) ? $attributes['buttonText']     
 $button_url  = isset($attributes['buttonUrl'])  ? $attributes['buttonUrl']            : '';
 $link_target = isset($attributes['linkTarget']) ? $attributes['linkTarget']           : '_self';
 
-$button_classes = 'inline-flex items-center px-4 py-2 text-sm font-medium rounded-md bg-zinc-900 text-white hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900';
+$button_classes = 'a11y-beta-button';
 
 if ('modal' === $link_target) {
     $modal_id = wp_unique_id('a11y-modal-');

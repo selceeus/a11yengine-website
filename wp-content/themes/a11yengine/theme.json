@@ -3,7 +3,7 @@
   "version": 3,
   "settings": {
     "layout": {
-      "contentSize": "960px",
+      "contentSize": "1280px",
       "wideSize": "1280px"
     },
     "color": {
@@ -31,6 +31,13 @@
       ]
     },
     "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "\"Inter Variable\", ui-sans-serif, system-ui, sans-serif",
+          "name": "Inter",
+          "slug": "inter"
+        }
+      ],
       "fontSizes": [
         {
           "name": "Extra Small",
@@ -98,6 +105,11 @@
           "size": "8rem"
         }
       ]
+    }
+  },
+  "styles": {
+    "typography": {
+      "fontFamily": "var:preset|font-family|inter"
     }
   }
 }

@@ -1,5 +1,9 @@
 import { useState } from '@wordpress/element';
-import { useBlockProps } from '@wordpress/block-editor';
+import {
+	MediaUpload,
+	MediaUploadCheck,
+	useBlockProps,
+} from '@wordpress/block-editor';
 import { Button, TextControl, TextareaControl } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 import EditPreviewToolbar from '../shared/EditPreviewToolbar';
@@ -9,17 +13,15 @@ import EditPreviewToolbar from '../shared/EditPreviewToolbar';
 export default function Edit( { attributes, setAttributes } ) {
 	const { headline, description, items } = attributes;
 	const [ isEditing, setIsEditing ] = useState( true );
-	const updateItem = ( index, key, value ) => {
+	const updateItem = ( index, updates ) => {
 		const nextItems = items.map( ( item, itemIndex ) =>
-			itemIndex === index ? { ...item, [ key ]: value } : item
+			itemIndex === index ? { ...item, ...updates } : item
 		);
 		setAttributes( { items: nextItems } );
 	};
 
 	return (
-		<div
-			{ ...useBlockProps( { className: 'alignfull a11y-beta-editor' } ) }
-		>
+		<div { ...useBlockProps( { className: 'a11y-beta-editor' } ) }>
 			<EditPreviewToolbar
 				isEditing={ isEditing }
 				onToggle={ () => setIsEditing( ! isEditing ) }
@@ -45,6 +47,87 @@ export default function Edit( { attributes, setAttributes } ) {
 							className="a11y-beta-editor__item"
 							key={ `feature-${ index }` }
 						>
+							<MediaUploadCheck>
+								<MediaUpload
+									allowedTypes={ [ 'image' ] }
+									value={ item.imageId || 0 }
+									onSelect={ ( media ) =>
+										updateItem( index, {
+											imageId: media.id,
+											imageUrl: media.url,
+											imageAlt: media.alt || '',
+										} )
+									}
+									render={ ( { open } ) => (
+										<Button
+											variant="secondary"
+											onClick={ open }
+										>
+											{ item.imageUrl
+												? sprintf(
+														/* translators: %d is the feature number. */
+														__(
+															'Replace feature %d icon or image',
+															'a11yengine'
+														),
+														index + 1
+												  )
+												: sprintf(
+														/* translators: %d is the feature number. */
+														__(
+															'Choose feature %d icon or image',
+															'a11yengine'
+														),
+														index + 1
+												  ) }
+										</Button>
+									) }
+								/>
+							</MediaUploadCheck>
+							{ item.imageUrl && (
+								<>
+									<TextControl
+										label={ sprintf(
+											/* translators: %d is the feature number. */
+											__(
+												'Feature %d image description',
+												'a11yengine'
+											),
+											index + 1
+										) }
+										help={ __(
+											'Describe meaningful image content; leave blank if the image is decorative.',
+											'a11yengine'
+										) }
+										value={ item.imageAlt || '' }
+										onChange={ ( value ) =>
+											updateItem( index, {
+												imageAlt: value,
+											} )
+										}
+									/>
+									<Button
+										variant="tertiary"
+										isDestructive
+										onClick={ () =>
+											updateItem( index, {
+												imageId: 0,
+												imageUrl: '',
+												imageAlt: '',
+											} )
+										}
+									>
+										{ sprintf(
+											/* translators: %d is the feature number. */
+											__(
+												'Remove feature %d icon or image',
+												'a11yengine'
+											),
+											index + 1
+										) }
+									</Button>
+								</>
+							) }
 							<TextControl
 								label={ sprintf(
 									/* translators: %d is the feature number. */
@@ -53,7 +136,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								) }
 								value={ item.title }
 								onChange={ ( value ) =>
-									updateItem( index, 'title', value )
+									updateItem( index, { title: value } )
 								}
 							/>
 							<TextareaControl
@@ -67,7 +150,9 @@ export default function Edit( { attributes, setAttributes } ) {
 								) }
 								value={ item.description }
 								onChange={ ( value ) =>
-									updateItem( index, 'description', value )
+									updateItem( index, {
+										description: value,
+									} )
 								}
 							/>
 							<Button
@@ -96,7 +181,13 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( {
 								items: [
 									...items,
-									{ title: '', description: '' },
+									{
+										title: '',
+										description: '',
+										imageId: 0,
+										imageUrl: '',
+										imageAlt: '',
+									},
 								],
 							} )
 						}
@@ -116,10 +207,18 @@ export default function Edit( { attributes, setAttributes } ) {
 								className="a11y-beta-feature"
 								key={ `feature-${ index }` }
 							>
-								<span
-									className="a11y-beta-feature__icon"
-									aria-hidden="true"
-								/>
+								{ item.imageUrl ? (
+									<img
+										className="a11y-beta-feature__icon"
+										src={ item.imageUrl }
+										alt={ item.imageAlt || '' }
+									/>
+								) : (
+									<span
+										className="a11y-beta-feature__icon"
+										aria-hidden="true"
+									/>
+								) }
 								<h3>{ item.title }</h3>
 								<p>{ item.description }</p>
 							</li>

@@ -88,10 +88,11 @@
 }
 
 #header {
+  margin-top: 3rem;
   border-bottom: none;
 
-  :where(.container) {
-    max-width: var(--wp--style--global--wide-size);
+  :is(.container) {
+    max-width: 1280px!important;
     margin-left: auto;
     margin-right: auto;
   }

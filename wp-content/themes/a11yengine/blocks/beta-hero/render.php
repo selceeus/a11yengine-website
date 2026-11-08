@@ -10,7 +10,7 @@ $headline = isset($attributes['headline']) ? $attributes['headline'] : '';
 $description = isset($attributes['description']) ? $attributes['description'] : '';
 $asset_url = get_theme_file_uri('/resources/images/beta-landing/');
 ?>
-<section <?php echo get_block_wrapper_attributes(['class' => 'alignfull a11y-beta-hero']); ?>>
+<section <?php echo get_block_wrapper_attributes(['class' => 'a11y-beta-hero']); ?>>
     <div class="a11y-beta-hero__inner">
         <div class="a11y-beta-hero__copy">
             <?php if ($headline) : ?>

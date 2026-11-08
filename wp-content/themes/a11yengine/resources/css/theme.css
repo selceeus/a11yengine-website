@@ -1,4 +1,6 @@
 @theme {
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
     --breakpoint-xs: 480px;
     --breakpoint-sm: 600px;
     --breakpoint-md: 782px;

@@ -23,7 +23,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	return (
 		<div
-			{ ...useBlockProps( { className: 'alignfull a11y-beta-editor' } ) }
+			{ ...useBlockProps( { className: 'a11y-beta-editor' } ) }
 		>
 			<EditPreviewToolbar
 				isEditing={ isEditing }
@@ -109,7 +109,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					) }
 					<div className="a11y-beta-intro__content">
 						<h2>{ headline }</h2>
-						<div>
+						<div className="a11y-beta-intro__copy">
 							<p>{ lead }</p>
 							<p>{ body }</p>
 							<span className="a11y-beta-button">

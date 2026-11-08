@@ -4,6 +4,9 @@ All notable changes to TailPress will be documented in this file.
 
 ## Unreleased
 
+- Bundle Inter variable fonts for the site, editor, and login page, with normal and italic weights from 100 to 900.
+- Fix the accessibility introduction's text grid with balanced desktop columns, full-width mobile stacking, and consistent editor preview styling.
+
 ## 5.0.0
 
 - Major update to default styling and template files

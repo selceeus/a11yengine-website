@@ -53,7 +53,7 @@
     90deg,
     #ca3a20 0 2%,
     #0ea5e9 2% 40.25%,
-    #0f172a 40.25% 71.27%,
+    #181818 40.25% 71.27%,
     #f0b339 71.27% 75.88%,
     #0ea5e9 75.88% 100%
   );
@@ -189,10 +189,11 @@
 
 .a11y-beta-intro__content {
   display: grid;
-  grid-template-columns: minmax(0, 590fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
   gap: 64px;
-  max-width: 1248px;
+  width: 100%;
+  max-width: 1280px;
   margin-inline: auto;
 }
 
@@ -253,8 +254,10 @@
 
 .a11y-beta-feature__icon {
   display: block;
-  width: 32px;
-  height: 36px;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 120px;
   margin: 0 0 18px;
   object-fit: contain;
 }

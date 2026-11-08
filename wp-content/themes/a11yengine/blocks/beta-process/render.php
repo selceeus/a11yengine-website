@@ -13,7 +13,7 @@ $description = isset($attributes['description']) ? $attributes['description'] : 
 $steps = isset($attributes['steps']) && is_array($attributes['steps']) ? $attributes['steps'] : [];
 $default_artwork = get_theme_file_uri('/resources/images/beta-landing/process-artwork.svg');
 ?>
-<section <?php echo get_block_wrapper_attributes(['class' => 'alignfull a11y-beta-process a11y-beta-accent']); ?>>
+<section <?php echo get_block_wrapper_attributes(['class' => 'a11y-beta-process']); ?>>
     <div class="a11y-beta-process__inner">
         <div class="a11y-beta-process__art">
             <?php if ($artwork_id) : ?>

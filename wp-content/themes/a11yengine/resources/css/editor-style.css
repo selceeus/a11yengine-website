@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/inter/wght-italic.css';
 @source '../../blocks/**/*.{js,jsx}';
 @import './theme.css';
 @import './custom.css';
@@ -30,4 +32,17 @@ h1 {
   ::file-selector-button {
     border-color: var(--color-gray-200, currentColor);
   }
+}
+
+.block-editor-block-list__layout.is-root-container > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+  padding: 2rem;
+  outline: 1px solid #666;
+}
+
+.components-base-control{
+  padding-bottom: 1rem;
+}
+
+.components-button  {
+  margin: 0 0 1rem;
 }

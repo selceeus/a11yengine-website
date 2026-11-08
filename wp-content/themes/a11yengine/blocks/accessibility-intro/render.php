@@ -15,7 +15,7 @@ $button_text = isset($attributes['buttonText']) ? $attributes['buttonText'] : ''
 $button_url = isset($attributes['buttonUrl']) ? $attributes['buttonUrl'] : '';
 $default_image = get_theme_file_uri('/resources/images/beta-landing/accessibility-photo.png');
 ?>
-<section <?php echo get_block_wrapper_attributes(['class' => 'alignfull a11y-beta-intro']); ?>>
+<section <?php echo get_block_wrapper_attributes(['class' => 'a11y-beta-intro']); ?>>
     <?php if ($image_id) : ?>
         <?php echo wp_get_attachment_image($image_id, 'full', false, ['class' => 'a11y-beta-intro__photo', 'alt' => esc_attr($image_alt)]); ?>
     <?php else : ?>
