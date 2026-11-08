@@ -8,6 +8,7 @@
   "description": "Full-width hero block with background image, foreground image, and CTA.",
   "keywords": ["hero", "banner", "landing", "a11y"],
   "supports": {
+    "anchor": true,
     "html": false
   },
   "attributes": {

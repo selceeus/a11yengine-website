@@ -1,7 +1,6 @@
 import { useState } from '@wordpress/element';
 import { useBlockProps, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
-import { Button } from '@wordpress/components';
-import { TextControl } from '@wordpress/components';
+import { Button, TextControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import EditPreviewToolbar from '../shared/EditPreviewToolbar';
 
@@ -42,6 +41,12 @@ export default function Edit({ attributes, setAttributes }) {
                           )}
                       />
                     </MediaUploadCheck>
+					<TextControl
+						label={__('Icon alternative text', 'a11yengine')}
+						help={__('Describe meaningful icon content; leave blank if decorative.', 'a11yengine')}
+						value={iconAlt}
+						onChange={(value) => setAttributes({ iconAlt: value })}
+					/>
                     <TextControl
                         label={__('Title', 'a11yengine')}
                         value={title}

@@ -26,7 +26,7 @@ $label_class    = $has_bg ? 'text-zinc-300' : 'text-zinc-600';
 $headline_class = $has_bg ? 'text-white'    : 'text-zinc-900';
 $body_class     = $has_bg ? 'text-zinc-300' : 'text-zinc-700';
 
-$button_classes = 'inline-flex items-center px-4 py-2 text-sm font-medium rounded-md bg-zinc-900 text-white hover:bg-zinc-700';
+$button_classes = 'inline-flex items-center px-4 py-2 text-sm font-medium rounded-md bg-zinc-900 text-white hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900';
 
 if ('modal' === $link_target) {
     $modal_id = wp_unique_id('a11y-modal-');
@@ -37,7 +37,7 @@ if ('modal' === $link_target) {
 <style>dialog#<?php echo esc_attr($modal_id); ?>::backdrop{background:rgba(24,24,27,.6)}</style>
 <?php endif; ?>
 
-<section id="hero" <?php echo get_block_wrapper_attributes(['class' => 'relative overflow-hidden bg-zinc-100 min-h-[480px] flex items-center']); ?>>
+<section <?php echo get_block_wrapper_attributes(['class' => 'relative overflow-hidden bg-zinc-100 min-h-[480px] flex items-center']); ?>>
 
     <?php if ($has_bg) : ?>
         <div
@@ -45,7 +45,7 @@ if ('modal' === $link_target) {
             style="background-image: url('<?php echo esc_url($bg_image_url); ?>')"
             aria-hidden="true"
         ></div>
-        <span class="absolute inset-0 bg-zinc-900/40" aria-hidden="true"></span>
+        <span class="absolute inset-0 bg-zinc-900/70" aria-hidden="true"></span>
     <?php endif; ?>
 
     <div class="relative z-10 container mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
@@ -94,7 +94,7 @@ if ('modal' === $link_target) {
 
         <div>
             <?php if ($gravity_form_id > 0 && function_exists('gravity_form')) : ?>
-                <?php gravity_form($gravity_form_id, false, false, false, null, true, 1); ?>
+                <?php gravity_form($gravity_form_id, false, false, false, null, true); ?>
             <?php elseif ($image_id > 0) : ?>
                 <?php echo wp_get_attachment_image($image_id, 'large', false, [
                     'alt'   => esc_attr($image_alt),
@@ -116,6 +116,7 @@ if ('modal' === $link_target) {
 <?php if ('modal' === $link_target && $button_url) : ?>
 <dialog
     id="<?php echo esc_attr($modal_id); ?>"
+    aria-label="<?php echo esc_attr($button_text); ?>"
     class="fixed inset-0 z-50 w-full max-w-3xl rounded-lg shadow-xl bg-white p-0 backdrop:bg-zinc-900/60"
 >
     <div class="flex items-center justify-end p-3 border-b border-zinc-200">

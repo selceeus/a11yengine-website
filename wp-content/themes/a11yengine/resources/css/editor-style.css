@@ -2,6 +2,7 @@
 @source '../../blocks/**/*.{js,jsx}';
 @import './theme.css';
 @import './custom.css';
+@import './beta-landing.css';
 
 h1 {
     @apply text-3xl mb-8;

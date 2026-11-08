@@ -1,6 +1,10 @@
 import { useState } from '@wordpress/element';
 import { useBlockProps, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
-import { TextControl, SelectControl, Button } from '@wordpress/components';
+import {
+	TextControl,
+	SelectControl,
+	Button,
+} from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import EditPreviewToolbar from '../shared/EditPreviewToolbar';
 
@@ -40,6 +44,12 @@ export default function Edit({ attributes, setAttributes }) {
                                 )}
                             />
                         </MediaUploadCheck>
+						<TextControl
+							label={__('Logo alternative text', 'a11yengine')}
+							help={__('Name the brand shown in the logo.', 'a11yengine')}
+							value={logoAlt}
+							onChange={(value) => setAttributes({ logoAlt: value })}
+						/>
                     </div>
                     <TextControl
                         label={__('Button Text', 'a11yengine')}
@@ -63,7 +73,7 @@ export default function Edit({ attributes, setAttributes }) {
                     />
                 </>
             ) : (
-                <div className="flex items-center justify-between px-6 py-4 bg-white border-b border-zinc-200">
+                <header className="flex items-center justify-between px-6 py-4 bg-white border-b border-zinc-200">
                     {logoUrl && (
                         <img src={logoUrl} alt={logoAlt} className="h-10 w-auto" />
                     )}
@@ -73,7 +83,7 @@ export default function Edit({ attributes, setAttributes }) {
                     <span className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md bg-zinc-900 text-white">
                         {buttonText}
                     </span>
-                </div>
+                </header>
             )}
         </div>
     );

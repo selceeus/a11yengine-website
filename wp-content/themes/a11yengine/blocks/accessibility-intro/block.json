@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "a11yengine/accessibility-intro",
+  "title": "Accessibility Introduction",
+  "category": "a11yengine",
+  "icon": "format-image",
+  "description": "Photo and introduction section about the importance of accessibility.",
+  "keywords": ["accessibility", "intro", "photo", "a11y"],
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "attributes": {
+    "imageId": { "type": "integer", "default": 0 },
+    "imageUrl": { "type": "string", "default": "" },
+    "imageAlt": { "type": "string", "default": "A person using a computer at a desk" },
+    "headline": { "type": "string", "default": "Accessibility is more than a checkbox" },
+    "lead": { "type": "string", "default": "In today's digital landscape, failing to meet WCAG standards doesn't just mean a poor user experience—it exposes your organization to significant legal and financial risks." },
+    "body": { "type": "string", "default": "Relying on manual testing, basic automated tools, or overlays leaves gaps in your compliance. You need an engine that never stops running." },
+    "buttonText": { "type": "string", "default": "Sign Up!" },
+    "buttonUrl": { "type": "string", "default": "#secure-your-spot" }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

@@ -84,6 +84,12 @@ export default function Edit({ attributes, setAttributes }) {
                                     )}
                                 />
                             </MediaUploadCheck>
+							<TextControl
+								label={__('Image alternative text', 'a11yengine')}
+								help={__('Describe meaningful image content; leave blank if decorative.', 'a11yengine')}
+								value={imageAlt}
+								onChange={(value) => setAttributes({ imageAlt: value })}
+							/>
                         </div>
                     )}
 
@@ -127,18 +133,23 @@ export default function Edit({ attributes, setAttributes }) {
                     {/* Gravity Form Selector */}
                     <div className="mt-4 border-t border-zinc-200 pt-4">
                         <p className="text-sm font-medium mb-2">{__('Gravity Form (Right Column)', 'a11yengine')}</p>
-                        {forms === null ? (
-                            <span className="flex items-center gap-2 text-sm text-zinc-500">
+                        {forms === null && (
+                            <span
+                                className="flex items-center gap-2 text-sm text-zinc-500"
+                                role="status"
+                            >
                                 <Spinner /> {__('Loading forms…', 'a11yengine')}
                             </span>
-                        ) : forms.length > 0 ? (
+                        )}
+                        {forms && forms.length > 0 && (
                             <SelectControl
                                 label={__('Select Form', 'a11yengine')}
                                 value={String(gravityFormId)}
                                 options={formOptions}
                                 onChange={(value) => setAttributes({ gravityFormId: parseInt(value, 10) })}
                             />
-                        ) : (
+                        )}
+                        {forms && forms.length === 0 && (
                             <TextControl
                                 label={__('Form ID (manual)', 'a11yengine')}
                                 help={__('Gravity Forms REST API not available. Enter the form ID manually.', 'a11yengine')}
@@ -156,7 +167,7 @@ export default function Edit({ attributes, setAttributes }) {
                     className="relative overflow-hidden bg-zinc-100 min-h-[480px] flex items-center"
                     style={bgImageUrl ? { backgroundImage: `url(${bgImageUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}}
                 >
-                    {bgImageUrl && <div className="absolute inset-0 bg-zinc-900/40" />}
+                    {bgImageUrl && <div className="absolute inset-0 bg-zinc-900/70" />}
                     <div className="relative z-10 container mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                         <div>
                             {label && (
@@ -181,15 +192,16 @@ export default function Edit({ attributes, setAttributes }) {
                             )}
                         </div>
                         <div>
-                            {showFormInRightColumn ? (
+                            {showFormInRightColumn && (
                                 <div className="rounded-xl border border-zinc-300 bg-white/80 p-6 text-center text-zinc-500 text-sm">
                                     {__('Gravity Form', 'a11yengine')} #{gravityFormId}
                                     <br />
                                     <span className="text-xs text-zinc-400">{__('(renders on the front end)', 'a11yengine')}</span>
                                 </div>
-                            ) : imageUrl ? (
+                            )}
+                            {!showFormInRightColumn && imageUrl && (
                                 <img src={imageUrl} alt={imageAlt} className="rounded-xl shadow-lg w-full h-auto" />
-                            ) : null}
+                            )}
                         </div>
                     </div>
                 </div>

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "a11yengine/early-access",
+  "title": "Early Access Signup",
+  "category": "a11yengine",
+  "icon": "email",
+  "description": "Early-access signup section connected to a Gravity Form.",
+  "keywords": ["signup", "early access", "form", "a11y"],
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "attributes": {
+    "headline": { "type": "string", "default": "Secure Your Spot" },
+    "description": { "type": "string", "default": "Sign up today to get early access and special launch pricing." },
+    "gravityFormId": { "type": "integer", "default": 0 }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

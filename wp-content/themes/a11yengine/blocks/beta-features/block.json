@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "a11yengine/beta-features",
+  "title": "Beta Landing Page Features",
+  "category": "a11yengine",
+  "icon": "screenoptions",
+  "description": "Accessibility coverage and product capabilities section.",
+  "keywords": ["features", "coverage", "accessibility", "a11y"],
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "attributes": {
+    "headline": { "type": "string", "default": "Full Coverage" },
+    "description": { "type": "string", "default": "Everything you need to automate your accessibility workflows." },
+    "items": {
+      "type": "array",
+      "default": [
+        { "title": "Automated Crawling", "description": "Deeply scan every page, form, and state of your application automatically, ensuring no stone is left unturned." },
+        { "title": "Screen Reader Simulation", "description": "Experience your site exactly how visually impaired users do, catching critical structural and navigation issues." },
+        { "title": "WCAG 2.2 Compliance", "description": "Stay up-to-date with the latest guidelines. Our engine maps every finding directly to specific WCAG success criteria." },
+        { "title": "Dynamic ACR & VPAT Generation", "description": "Reduce manual reporting by automating accessibility documentation from audit results and product data." },
+        { "title": "Interactive User Modeling", "description": "Simulate real-world user interactions and assistive technology behaviors to identify accessibility barriers." },
+        { "title": "Shift Left A11y Integration", "description": "Embed accessibility testing earlier in your development lifecycle to remediate issues before they reach production." },
+        { "title": "Continuous Monitoring", "description": "Schedule daily or weekly scans to catch new issues as your content updates." },
+        { "title": "Code-Level Guidance", "description": "Get practical remediation guidance to help developers understand and resolve each finding." },
+        { "title": "Executive Reporting", "description": "Generate accessibility documentation and executive summaries from audit results and product data." }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "a11yengine/beta-process",
+  "title": "Beta Landing Page Process",
+  "category": "a11yengine",
+  "icon": "editor-ol",
+  "description": "Five-step product workflow section.",
+  "keywords": ["process", "steps", "workflow", "a11y"],
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "attributes": {
+    "artworkId": { "type": "integer", "default": 0 },
+    "artworkUrl": { "type": "string", "default": "" },
+    "artworkAlt": { "type": "string", "default": "" },
+    "headline": { "type": "string", "default": "How it Works" },
+    "description": { "type": "string", "default": "From scan to compliance in five simple steps." },
+    "steps": {
+      "type": "array",
+      "default": [
+        { "title": "Connect", "description": "Drop in your URL or authenticate your staging environment." },
+        { "title": "Scan", "description": "Our engine crawls your site, executing JavaScript and simulating interactions." },
+        { "title": "Review", "description": "See prioritized issues categorized by severity and WCAG criteria." },
+        { "title": "Remediate", "description": "Apply provided code fixes directly to your application." },
+        { "title": "Report", "description": "Generate compliance certificates and executive summaries." }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

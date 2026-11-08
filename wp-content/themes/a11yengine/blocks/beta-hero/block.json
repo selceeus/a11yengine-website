@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "a11yengine/beta-hero",
+  "title": "Beta Landing Page Hero",
+  "category": "a11yengine",
+  "icon": "cover-image",
+  "description": "Hero section for the A11y Engine beta landing page.",
+  "keywords": ["landing", "hero", "beta", "a11y"],
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "attributes": {
+    "eyebrow": { "type": "string", "default": "Limited spots available." },
+    "headline": { "type": "string", "default": "Automate Accessibility Workflows" },
+    "description": { "type": "string", "default": "A11y Engine automatically audits every page and PDF, surfaces every risk, and tells your team exactly what to fix." }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

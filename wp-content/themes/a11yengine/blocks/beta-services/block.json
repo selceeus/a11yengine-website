@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "a11yengine/beta-services",
+  "title": "Beta Landing Page Services",
+  "category": "a11yengine",
+  "icon": "groups",
+  "description": "Agency and multi-client services section.",
+  "keywords": ["services", "agency", "white-label", "a11y"],
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "attributes": {
+    "headline": { "type": "string", "default": "Scale your Services" },
+    "description": { "type": "string", "default": "Manage multiple client properties from a single dashboard. Whether you're auditing a new prospect's site or ensuring ongoing compliance for a key account, a11yengine gives you the multi-tenant architecture and white-labeled reporting you need." },
+    "benefits": {
+      "type": "array",
+      "default": ["MULTI-TENANT DASHBOARD", "WHITE-LABEL REPORTS", "API ACCESS", "TEAM ROLES & PERMISSIONS"]
+    },
+    "buttonText": { "type": "string", "default": "Sign Up!" },
+    "buttonUrl": { "type": "string", "default": "#secure-your-spot" }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
