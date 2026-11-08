@@ -86,3 +86,17 @@
     margin-bottom: 0 !important;
   }
 }
+
+#header {
+  border-bottom: none;
+
+  :where(.container) {
+    max-width: var(--wp--style--global--wide-size);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+#card {
+  
+}

@@ -27,6 +27,7 @@ if ('modal' === $link_target) {
 
 <section id="header" <?php echo get_block_wrapper_attributes(['class' => 'flex items-center justify-between px-6 py-4 bg-white border-b border-zinc-200']); ?>>
 
+<div class="container mx-auto flex justify-between">
     <?php if ($logo_id > 0) : ?>
         <?php echo wp_get_attachment_image($logo_id, 'medium', false, [
             'alt'   => esc_attr($logo_alt),
@@ -62,6 +63,7 @@ if ('modal' === $link_target) {
         <?php endif; ?>
     <?php endif; ?>
 
+  </div>
 </section>
 
 <?php if ('modal' === $link_target && $button_url) : ?>

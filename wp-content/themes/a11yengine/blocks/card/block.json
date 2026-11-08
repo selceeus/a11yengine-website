@@ -12,6 +12,16 @@
     "color": { "background": true, "text": true }
   },
   "attributes": {
+    "iconId": {
+      "type": "number"
+    },
+    "iconUrl": {
+      "type": "string"
+    },
+    "iconAlt": {
+      "type": "string",
+      "default": ""
+    },
     "title": {
       "type": "string",
       "default": "Card Title"
