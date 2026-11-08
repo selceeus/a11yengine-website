@@ -55,15 +55,15 @@ export default function Edit({ attributes, setAttributes }) {
                 </>
             ) : (
                 <div className="mt-4 p-4 bg-zinc-50 rounded-lg border border-zinc-100">
-                {iconUrl && (
-                  <figure className="size-10">
-                    <img
-                        src={iconUrl}
-                        alt={iconAlt}
-                        className="size-10"
-                    />
-                  </figure>
-                )}
+                  {iconUrl && (
+                    <figure className="size-10">
+                      <img
+                          src={iconUrl}
+                          alt={iconAlt}
+                          className="size-10"
+                      />
+                    </figure>
+                  )}
                     <h3 className="text-xl font-semibold text-zinc-900 mb-2">{title}</h3>
                     <p className="text-zinc-600 text-sm">{description}</p>
                 </div>
