@@ -306,6 +306,8 @@
   margin: 0;
   object-fit: cover;
   object-position: center;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 .a11y-beta-intro__content {
