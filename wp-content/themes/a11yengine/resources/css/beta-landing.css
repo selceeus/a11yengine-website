@@ -404,7 +404,7 @@
 .a11y-beta-feature p {
   margin: 0;
   color: #0f172a;
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.5;
 }
 
@@ -528,7 +528,7 @@
 
 .a11y-beta-process__steps p {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.5;
 }
 

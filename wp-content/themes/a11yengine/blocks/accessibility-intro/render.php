@@ -27,10 +27,10 @@ $default_image = get_theme_file_uri('/resources/images/beta-landing/accessibilit
         <?php endif; ?>
         <div class="a11y-beta-intro__copy">
             <?php if ($lead) : ?>
-                <p><?php echo esc_html($lead); ?></p>
+                <?php echo wpautop(esc_html($lead)); ?>
             <?php endif; ?>
             <?php if ($body) : ?>
-                <p><?php echo esc_html($body); ?></p>
+                <?php echo wpautop(esc_html($body)); ?>
             <?php endif; ?>
             <?php if ($button_text && $button_url) : ?>
                 <a class="a11y-beta-button" href="<?php echo esc_url($button_url); ?>"><?php echo esc_html($button_text); ?></a>
