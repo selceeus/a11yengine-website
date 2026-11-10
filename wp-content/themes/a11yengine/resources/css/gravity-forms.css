@@ -1,0 +1,124 @@
+body:not(.wp-admin) .gform_wrapper.gform_wrapper {
+  color: #0f172a;
+  font-family: var(--font-sans, Inter, sans-serif);
+  accent-color: #ca3a20;
+}
+
+body:not(.wp-admin) .gform_wrapper.gform_wrapper .gform_fields {
+  row-gap: 18px;
+}
+
+body:not(.wp-admin) .gform_wrapper.gform_wrapper :is(.gfield_label, .gform-field-label--type-sub) {
+  margin-bottom: 6px;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+body:not(.wp-admin) .gform_wrapper.gform_wrapper .gfield :is(
+  input:not([type]),
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="number"],
+  input[type="password"],
+  input[type="search"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="week"],
+  select,
+  textarea
+) {
+  box-sizing: border-box;
+  min-height: 50px;
+  max-width: 100%;
+  padding: 12px;
+  border: 1px solid #737373;
+  border-radius: 6px;
+  background-color: #fff;
+  box-shadow: none;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+body:not(.wp-admin) .gform_wrapper.gform_wrapper select {
+  padding-inline-end: 36px;
+}
+
+body:not(.wp-admin) .gform_wrapper.gform_wrapper textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+body:not(.wp-admin) .gform_wrapper.gform_wrapper :is(input, select, textarea, button):focus-visible {
+  outline: 3px solid #0f172a;
+  outline-offset: 3px;
+}
+
+body:not(.wp-admin) .gform_wrapper.gform_wrapper .gfield :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+body:not(.wp-admin) .gform_wrapper.gform_wrapper .gfield :is(input, select, textarea):disabled {
+  background-color: #f3f3f3;
+  color: #525252;
+  cursor: not-allowed;
+}
+
+body:not(.wp-admin) .gform_wrapper.gform_wrapper :is(
+  .gform_button,
+  .gform_next_button,
+  .gform_previous_button
+):not(input[type="image"]) {
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: #ca3a20;
+  box-shadow: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+body:not(.wp-admin) .gform_wrapper.gform_wrapper :is(
+  .gform_button,
+  .gform_next_button,
+  .gform_previous_button
+):not(input[type="image"]):hover:not(:disabled) {
+  background: #a92f19;
+  color: #fff;
+}
+
+body:not(.wp-admin) .gform_wrapper.gform_wrapper :is(
+  .gform_button,
+  .gform_next_button,
+  .gform_previous_button
+):disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.wp-admin) .gform_wrapper.gform_wrapper :is(
+    .gform_button,
+    .gform_next_button,
+    .gform_previous_button
+  ):not(input[type="image"]) {
+    transition: none;
+  }
+}

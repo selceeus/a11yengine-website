@@ -4,6 +4,8 @@ All notable changes to TailPress will be documented in this file.
 
 ## Unreleased
 
+- Apply the signup preview's field and button styling to front-end Gravity Forms site-wide, without changing unrelated forms or WordPress admin controls.
+- Add an optional media-library image and editable alternative text to the beta hero, with removal restoring the default gear artwork.
 - Add 3rem of space above the landing-page header, accounting for it in hero sizing and the opening scroll snap.
 - Share the opening viewport between the header and beta hero, adapting to header size and keeping both visible when snapping back to the start.
 - Preserve compiled WordPress blocks when building Vite assets independently so block rendering and editor registration remain available.

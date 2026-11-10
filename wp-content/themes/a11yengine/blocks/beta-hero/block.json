@@ -12,6 +12,9 @@
     "html": false
   },
   "attributes": {
+    "imageId": { "type": "integer", "default": 0 },
+    "imageUrl": { "type": "string", "default": "" },
+    "imageAlt": { "type": "string", "default": "" },
     "eyebrow": { "type": "string", "default": "Limited spots available." },
     "headline": { "type": "string", "default": "Automate Accessibility Workflows" },
     "description": { "type": "string", "default": "A11y Engine automatically audits every page and PDF, surfaces every risk, and tells your team exactly what to fix." }

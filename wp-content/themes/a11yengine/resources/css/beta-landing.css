@@ -208,6 +208,15 @@
   aspect-ratio: 1.07;
 }
 
+.a11y-beta-hero__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 @media screen {
   body:not(.wp-admin) .entry-content:has(> .wp-block-a11yengine-header + .a11y-beta-hero) {
     --a11y-beta-header-gap: 3rem;
@@ -369,8 +378,8 @@
 .a11y-beta-features__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 40px;
-  row-gap: 40px;
+  column-gap: 2.5rem;
+  row-gap: 5rem;
   margin: 0;
   padding: 0;
   list-style: none;

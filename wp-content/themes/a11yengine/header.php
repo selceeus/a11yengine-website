@@ -14,6 +14,12 @@
     <link rel="pingback" href="<?php bloginfo('pingback_url'); ?>">
     <?php wp_head(); ?>
 </head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSVSZDMS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 <body <?php body_class('bg-white text-zinc-900 antialiased a11y-beta-accent'); ?>>
 <?php do_action('tailpress_site_before'); ?>
 

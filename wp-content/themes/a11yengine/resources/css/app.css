@@ -6,6 +6,7 @@
 @import './utilities.css';
 @import './custom.css' layer(utilities);
 @import './beta-landing.css';
+@import './gravity-forms.css';
 
 @source '../../vendor/tailpress/framework/**/*.php';
 @source '../../vendor/tailpress/framework/**/**/*.php';
