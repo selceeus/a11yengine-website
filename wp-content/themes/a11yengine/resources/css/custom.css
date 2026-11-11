@@ -85,6 +85,10 @@
   :where(li > :last-child) {
     margin-bottom: 0 !important;
   }
+
+  :where(p) {
+    line-height: var(--text-fluid-body--line-height);
+  }
 }
 
 #header {

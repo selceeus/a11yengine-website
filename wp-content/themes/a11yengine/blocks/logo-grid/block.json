@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "a11yengine/logo-grid",
+  "title": "Logo Grid",
+  "category": "a11yengine",
+  "icon": "images-alt2",
+  "description": "A headline, description, and unlimited logos in a responsive four-column grid. Each logo needs alternative text.",
+  "keywords": ["logos", "partners", "clients"],
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "attributes": {
+    "headline": { "type": "string", "default": "" },
+    "description": { "type": "string", "default": "" },
+    "headingLevel": { "type": "number", "default": 2 },
+    "logos": { "type": "array", "default": [] }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "editorStyle": "file:./index.css",
+  "render": "file:./render.php"
+}

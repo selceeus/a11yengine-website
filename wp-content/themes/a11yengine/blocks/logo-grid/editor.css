@@ -1,0 +1,31 @@
+.a11y-logo-grid-editor__item {
+	min-width: 0;
+	margin: 1.5rem 0;
+	padding: 1rem;
+	border: 1px solid #757575;
+}
+
+.a11y-logo-grid-editor__item legend {
+	padding-inline: 0.5rem;
+	font-weight: 600;
+}
+
+.a11y-logo-grid-editor__thumbnail {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: 7rem;
+	margin-bottom: 1rem;
+}
+
+.a11y-logo-grid-editor__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1rem;
+}
+
+.a11y-logo-grid-editor .components-button {
+	min-height: 2.75rem;
+}

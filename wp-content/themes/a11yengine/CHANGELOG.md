@@ -4,6 +4,7 @@ All notable changes to TailPress will be documented in this file.
 
 ## Unreleased
 
+- Add the Logo Grid block with a headline, description, heading-level selection, and unlimited repeatable media-library logos. Add, remove, or reorder logos in the editor; each needs an image and meaningful alternative text before it appears in preview or on the site. The semantic list uses four columns on wide containers, two on medium containers, and one on narrow containers for accessible reflow.
 - Apply the signup preview's field and button styling to front-end Gravity Forms site-wide, without changing unrelated forms or WordPress admin controls.
 - Add an optional media-library image and editable alternative text to the beta hero, with removal restoring the default gear artwork.
 - Add 3rem of space above the landing-page header, accounting for it in hero sizing and the opening scroll snap.
