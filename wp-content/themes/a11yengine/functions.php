@@ -36,6 +36,28 @@ function tailpress(): TailPress\Framework\Theme
 
 tailpress();
 
+add_action('wp_head', function (): void {
+    $font = 'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2';
+    $vite = new TailPress\Framework\Assets\ViteCompiler();
+
+    if ($vite->isDevServerRunning()) {
+        $url = $vite->serverUrl . '/' . $font;
+    } else {
+        $manifestPath = get_theme_file_path('dist/.vite/manifest.json');
+        $manifest = is_readable($manifestPath) ? json_decode(file_get_contents($manifestPath), true) : null;
+        $file = $manifest[$font]['file'] ?? null;
+
+        if (! is_string($file) || $file === '') {
+            error_log('A11yEngine: Could not find the Inter font in the Vite manifest.');
+            return;
+        }
+
+        $url = get_theme_file_uri('dist/' . $file);
+    }
+
+    printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url($url));
+}, 1);
+
 TailPress\Assets\ScriptModules::register();
 TailPress\Blocks\BlockRegistry::registerCategory();
 TailPress\Blocks\BlockRegistry::register();
